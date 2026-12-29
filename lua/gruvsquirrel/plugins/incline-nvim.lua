@@ -1,22 +1,22 @@
 local M = {}
 
 local function field_format()
-  local d = require('gruvsquirrel.common.highlight_aliases').get()
-  return next(d)
+  local c = require('gruvsquirrel.colors').get()
+  return next(c)
       and {
         name = {
-          guifg = d.fg_gray4_bg_dark1.fg,
-          guibg = d.fg_gray4_bg_dark1.bg,
+          guifg = c.gray4,
+          guibg = c.dark1,
         },
         num = {
-          guifg = d.fg_gray0.fg,
+          guifg = c.gray0,
         },
         modified = {
-          guifg = d.fg_orange0.fg,
+          guifg = c.orange0,
         },
         blocks = {
           gui = 'bold',
-          guifg = d.bg_dark0.bg,
+          guifg = c.dark0,
         },
       }
     or nil

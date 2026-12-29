@@ -1,4 +1,11 @@
 {
+  "runtime": {
+    "path": [
+      "lua/?.lua",
+      "lua/?/init.lua"
+    ],
+    "pathStrict": true
+  },
   "diagnostics": {
     "globals": [
       "vim"
