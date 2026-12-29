@@ -1,20 +1,18 @@
-local g = require('gruvsquirrel.highlight-groups.undotree') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
-
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      { { g.UndotreeNode }, d.fg_yellow0_bold },
-      { { g.UndotreeNodeCurrent, g.UndotreeHead }, d.fg_blue0 },
-      { { g.UndotreeHelpKey, g.UndotreeTimeStamp, g.UndotreeFirstNode }, d.fg_green0 },
-      { { g.UndotreeBranch }, d.fg_purple0 },
-      { { g.UndotreeSeq, g.UndotreeHelp }, d.fg_gray0_italic },
-      { { g.UndotreeNext, g.UndotreeHelpTitle }, d.fg_yellow0 },
-      { { g.UndotreeSavedSmall }, d.fg_red0_bold },
-      { { g.UndotreeSavedBig }, d.fg_light2_bold_reverse },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    UndotreeNode = { fg = c.yellow0, bold = true },
+    UndotreeNodeCurrent = { fg = c.blue0 },
+    UndotreeHead = { fg = c.blue0 },
+    UndotreeHelpKey = { fg = c.green0 },
+    UndotreeTimeStamp = { fg = c.green0 },
+    UndotreeFirstNode = { fg = c.green0 },
+    UndotreeBranch = { fg = c.purple0 },
+    UndotreeSeq = { fg = c.gray0, italic = true },
+    UndotreeHelp = { fg = c.gray0, italic = true },
+    UndotreeNext = { fg = c.yellow0 },
+    UndotreeHelpTitle = { fg = c.yellow0 },
+    UndotreeSavedSmall = { fg = c.red0, bold = true },
+    UndotreeSavedBig = { fg = c.light2, bold = true, reverse = true },
+  }
+end

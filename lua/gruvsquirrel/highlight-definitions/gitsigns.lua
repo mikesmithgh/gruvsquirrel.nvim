@@ -1,95 +1,48 @@
-local g = require('gruvsquirrel.highlight-groups.gitsigns') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/lewis6991/gitsigns.nvim/blob/main/doc/gitsigns.txt
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      {
-        { g.GitSignsAdd, g.GitSignsStagedAdd },
-        d.fg_green8,
-      },
-      {
-        {
-          g.GitSignsAddLnInline,
-          g.GitSignsAddInline,
-          g.GitSignsDeleteInline,
-          g.GitSignsDeleteLnInline,
-          g.GitSignsDeleteVirtLnInLine,
-        },
-        d._reverse,
-      },
-      {
-        {
-          g.GitSignsAddLn,
-          g.GitSignsAddPreview,
-          g.GitSignsChangeLn,
-          g.GitSignsUntrackedLn,
-          g.GitSignsStagedAddLn,
-          g.GitSignsStagedChangeLn,
-        },
-        d.bg_green1,
-      },
-      {
-        { g.GitSignsAddNr, g.GitSignsStagedAddNr },
-        d.fg_light0_bg_green8,
-      },
-      {
-        { g.GitSignsChange, g.GitSignsStagedChange },
-        d.fg_green2,
-      },
-      {
-        { g.GitSignsChangeDelete, g.GitSignsStagedChangedelete },
-        d.fg_gray5,
-      },
-      {
-        { g.GitSignsChangeDeleteLn, g.GitSignsStagedChangedeleteLn },
-        d.bg_orange4,
-      },
-      {
-        { g.GitSignsChangeDeleteNr, g.GitSignsStagedChangedeleteNr },
-        d.fg_dark3_bg_gray5,
-      },
-      {
-        { g.GitSignsChangeInline, g.GitSignsChangeLnInline, g.GitSignsChangeLnVirtline },
-        d.fg_dark5_bg_green2,
-      },
-      {
-        { g.GitSignsChangeNr, g.GitSignsStagedChangeNr },
-        d.fg_dark3_bg_green2,
-      },
-      {
-        { g.GitSignsCurrentLineBlame },
-        d.fg_gray1,
-      },
-      {
-        {
-          g.GitSignsDelete,
-          g.GitSignsTopdelete,
-          g.GitSignsStagedDelete,
-          g.GitSignsStagedTopdelete,
-        },
-        d.fg_purple4,
-      },
-      {
-        { g.GitSignsUntracked, g.GitSignsUntrackedNr },
-        d.fg_purple0,
-      },
-      {
-        {
-          g.GitSignsDeleteNr,
-          g.GitSignsTopdeleteNr,
-          g.GitSignsStagedDeleteNr,
-          g.GitSignsStagedTopdeleteNr,
-        },
-        d.fg_light0_bg_purple4,
-      },
-      {
-        { g.GitSignsDeletePreview, g.GitSignsDeleteVirtLn },
-        d.fg_dark0_bg_purple4,
-      },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    GitSignsAdd = { fg = c.green8 },
+    GitSignsStagedAdd = { fg = c.green8 },
+    GitSignsAddLnInline = { reverse = true },
+    GitSignsAddInline = { reverse = true },
+    GitSignsDeleteInline = { reverse = true },
+    GitSignsDeleteLnInline = { reverse = true },
+    GitSignsDeleteVirtLnInLine = { reverse = true },
+    GitSignsAddLn = { bg = c.green1 },
+    GitSignsAddPreview = { bg = c.green1 },
+    GitSignsChangeLn = { bg = c.green1 },
+    GitSignsUntrackedLn = { bg = c.green1 },
+    GitSignsStagedAddLn = { bg = c.green1 },
+    GitSignsStagedChangeLn = { bg = c.green1 },
+    GitSignsAddNr = { fg = c.light0, bg = c.green8 },
+    GitSignsStagedAddNr = { fg = c.light0, bg = c.green8 },
+    GitSignsChange = { fg = c.green2 },
+    GitSignsStagedChange = { fg = c.green2 },
+    GitSignsChangeDelete = { fg = c.gray5 },
+    GitSignsStagedChangedelete = { fg = c.gray5 },
+    GitSignsChangeDeleteLn = { bg = c.orange4 },
+    GitSignsStagedChangedeleteLn = { bg = c.orange4 },
+    GitSignsChangeDeleteNr = { fg = c.dark3, bg = c.gray5 },
+    GitSignsStagedChangedeleteNr = { fg = c.dark3, bg = c.gray5 },
+    GitSignsChangeInline = { fg = c.dark5, bg = c.green2 },
+    GitSignsChangeLnInline = { fg = c.dark5, bg = c.green2 },
+    GitSignsChangeLnVirtline = { fg = c.dark5, bg = c.green2 },
+    GitSignsChangeNr = { fg = c.dark3, bg = c.green2 },
+    GitSignsStagedChangeNr = { fg = c.dark3, bg = c.green2 },
+    GitSignsCurrentLineBlame = { fg = c.gray1 },
+    GitSignsDelete = { fg = c.purple4 },
+    GitSignsTopdelete = { fg = c.purple4 },
+    GitSignsStagedDelete = { fg = c.purple4 },
+    GitSignsStagedTopdelete = { fg = c.purple4 },
+    GitSignsUntracked = { fg = c.purple0 },
+    GitSignsUntrackedNr = { fg = c.purple0 },
+    GitSignsDeleteNr = { fg = c.light0, bg = c.purple4 },
+    GitSignsTopdeleteNr = { fg = c.light0, bg = c.purple4 },
+    GitSignsStagedDeleteNr = { fg = c.light0, bg = c.purple4 },
+    GitSignsStagedTopdeleteNr = { fg = c.light0, bg = c.purple4 },
+    GitSignsDeletePreview = { fg = c.dark0, bg = c.purple4 },
+    GitSignsDeleteVirtLn = { fg = c.dark0, bg = c.purple4 },
+  }
+end

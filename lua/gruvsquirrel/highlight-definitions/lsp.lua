@@ -1,16 +1,14 @@
-local g = require('gruvsquirrel.highlight-groups.lsp') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/neovim/neovim/blob/master/runtime/doc/lsp.txt
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      { { g.LspCodeLens, g.LspCodeLensSeparator }, d.fg_light0_bg_dark6_italic },
-      { { g.LspSignatureActiveParameter }, d.fg_green0_bold },
-      { { g.LspReferenceWrite, g.LspReferenceRead, g.LspReferenceText }, d.bg_dark3_bold },
-      { { g.LspInlayHint }, d.fg_gray1_bg_dark5_italic },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    LspCodeLens = { fg = c.light0, bg = c.dark6, italic = true },
+    LspCodeLensSeparator = { fg = c.light0, bg = c.dark6, italic = true },
+    LspSignatureActiveParameter = { fg = c.green0, bold = true },
+    LspReferenceWrite = { bg = c.dark3, bold = true },
+    LspReferenceRead = { bg = c.dark3, bold = true },
+    LspReferenceText = { bg = c.dark3, bold = true },
+    LspInlayHint = { fg = c.gray1, bg = c.dark5, italic = true },
+  }
+end

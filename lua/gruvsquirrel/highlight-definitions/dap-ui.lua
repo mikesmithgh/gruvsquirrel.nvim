@@ -1,57 +1,46 @@
-local g = require('gruvsquirrel.highlight-groups.dap-ui') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/rcarriga/nvim-dap-ui/blob/b80227ea56a48177786904f6322abc8b2dc0bc36/lua/dapui/config/highlights.lua
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      { { g.DapUIValue, g.DapUIFrameName, g.DapUIVariable }, d.fg_light0 },
-      { { g.DapUIFloatNormal, g.DapUINormal }, d.fg_light0_bg_dark6 },
-      { { g.DapUISource, g.DapUIType }, d.fg_purple0 },
-      {
-        { g.DapUIStop, g.DapUIStopNC, g.DapUIWatchesEmpty, g.DapUIWatchesError },
-        d.fg_red0_bg_dark6,
-      },
-      {
-        {
-          g.DapUIBreakpointsInfo,
-          g.DapUIPlayPause,
-          g.DapUIPlayPauseNC,
-          g.DapUIRestart,
-          g.DapUIRestartNC,
-          g.DapUIThread,
-          g.DapUIWatchesValue,
-        },
-        d.fg_green0_bg_dark0_bold,
-      },
-      { { g.DapUICurrentFrameName, g.DapUIBreakpointsCurrentLine }, d.fg_green0_bold },
-      {
-        { g.DapUIBreakpointsDisabledLine, g.DapUIUnavailable, g.DapUIUnavailableNC },
-        d.fg_dark3_bg_dark6,
-      },
-      {
-        {
-          g.DapUIBreakpointsLine,
-          g.DapUIBreakpointsPath,
-          g.DapUIDecoration,
-          g.DapUIFloatBorder,
-          g.DapUILineNumber,
-          g.DapUIScope,
-          g.DapUIStepBack,
-          g.DapUIStepBackNC,
-          g.DapUIStepInto,
-          g.DapUIStepIntoNC,
-          g.DapUIStepOut,
-          g.DapUIStepOutNC,
-          g.DapUIStepOver,
-          g.DapUIStepOverNC,
-          g.DapUIStoppedThread,
-        },
-        d.fg_blue4_bg_dark6,
-      },
-      { { g.DapUIModifiedValue }, d.fg_blue4_bold },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    DapUIValue = { fg = c.light0 },
+    DapUIFrameName = { fg = c.light0 },
+    DapUIVariable = { fg = c.light0 },
+    DapUIFloatNormal = { fg = c.light0, bg = c.dark6 },
+    DapUINormal = { fg = c.light0, bg = c.dark6 },
+    DapUISource = { fg = c.purple0 },
+    DapUIType = { fg = c.purple0 },
+    DapUIStop = { fg = c.red0, bg = c.dark6 },
+    DapUIStopNC = { fg = c.red0, bg = c.dark6 },
+    DapUIWatchesEmpty = { fg = c.red0, bg = c.dark6 },
+    DapUIWatchesError = { fg = c.red0, bg = c.dark6 },
+    DapUIBreakpointsInfo = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIPlayPause = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIPlayPauseNC = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIRestart = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIRestartNC = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIThread = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUIWatchesValue = { fg = c.green0, bg = c.dark6, bold = true },
+    DapUICurrentFrameName = { fg = c.green0, bold = true },
+    DapUIBreakpointsCurrentLine = { fg = c.green0, bold = true },
+    DapUIBreakpointsDisabledLine = { fg = c.dark3, bg = c.dark6 },
+    DapUIUnavailable = { fg = c.dark3, bg = c.dark6 },
+    DapUIUnavailableNC = { fg = c.dark3, bg = c.dark6 },
+    DapUIBreakpointsLine = { fg = c.blue4, bg = c.dark6 },
+    DapUIBreakpointsPath = { fg = c.blue4, bg = c.dark6 },
+    DapUIDecoration = { fg = c.blue4, bg = c.dark6 },
+    DapUIFloatBorder = { fg = c.blue4, bg = c.dark6 },
+    DapUILineNumber = { fg = c.blue4, bg = c.dark6 },
+    DapUIScope = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepBack = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepBackNC = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepInto = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepIntoNC = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepOut = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepOutNC = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepOver = { fg = c.blue4, bg = c.dark6 },
+    DapUIStepOverNC = { fg = c.blue4, bg = c.dark6 },
+    DapUIStoppedThread = { fg = c.blue4, bg = c.dark6 },
+    DapUIModifiedValue = { fg = c.blue4, bold = true },
+  }
+end

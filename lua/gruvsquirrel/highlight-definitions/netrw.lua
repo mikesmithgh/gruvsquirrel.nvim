@@ -1,50 +1,43 @@
-local g = require('gruvsquirrel.highlight-groups.netrw') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/neovim/neovim/blob/master/runtime/syntax/netrw.vim
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      {
-        { g.netrwComment, g.netrwComma, g.netrwHide, g.netrwHideSep },
-        d.fg_gray0_italic,
-      },
-      {
-        { g.netrwCmdSep, g.netrwDateSep, g.netrwLink, g.netrwPix, g.netrwTimeSep },
-        d.fg_orange0,
-      },
-      {
-        { g.netrwLib, g.netrwMakefile },
-        d.bg_green1,
-      },
-      { { g.netrwDir }, d.fg_blue0_bold },
-      {
-        {
-          g.netrwData,
-          g.netrwGray,
-          g.netrwBak,
-          g.netrwCompress,
-          g.netrwObj,
-          g.netrwSpecFile,
-          g.netrwTags,
-          g.netrwTilde,
-          g.netrwTmp,
-        },
-        d.fg_gray0_bg_dark0_italic,
-      },
-      { { g.netrwClassify, g.netrwHelpCmd }, d.fg_green0 },
-      { { g.netrwVersion }, d.fg_blue0 },
-      { { g.netrwQHTopic }, d.fg_purple0 },
-      { { g.netrwExe }, d.fg_blue4 },
-      { { g.netrwSymLink }, d.fg_yellow0_bold },
-      { { g.netrwTreeBar }, d.fg_orange0 },
-      { { g.netrwHidePat }, d.fg_blue0 },
-      { { g.netrwList }, d.fg_blue0 },
-      { { g.netrwMarkFile }, d.fg_gray6_bg_dark6_bold },
-      { { g.netrwCoreDump }, d.fg_red0_bold },
-      { { g.netrwPlain, g.netrwHdr, g.netrwLex, g.netrwYacc }, d.fg_light0_bg_dark0 },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    netrwComment = { fg = c.gray0, italic = true },
+    netrwComma = { fg = c.gray0, italic = true },
+    netrwHide = { fg = c.gray0, italic = true },
+    netrwHideSep = { fg = c.gray0, italic = true },
+    netrwCmdSep = { fg = c.orange0 },
+    netrwDateSep = { fg = c.orange0 },
+    netrwLink = { fg = c.orange0 },
+    netrwPix = { fg = c.orange0 },
+    netrwTimeSep = { fg = c.orange0 },
+    netrwLib = { bg = c.green1 },
+    netrwMakefile = { bg = c.green1 },
+    netrwDir = { fg = c.blue0, bold = true },
+    netrwData = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwGray = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwBak = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwCompress = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwObj = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwSpecFile = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwTags = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwTilde = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwTmp = { fg = c.gray0, bg = c.dark0, italic = true },
+    netrwClassify = { fg = c.green0 },
+    netrwHelpCmd = { fg = c.green0 },
+    netrwVersion = { fg = c.blue0 },
+    netrwQHTopic = { fg = c.purple0 },
+    netrwExe = { fg = c.blue4 },
+    netrwSymLink = { fg = c.yellow0, bold = true },
+    netrwTreeBar = { fg = c.orange0 },
+    netrwHidePat = { fg = c.blue0 },
+    netrwList = { fg = c.blue0 },
+    netrwMarkFile = { fg = c.gray6, bg = c.dark6, bold = true },
+    netrwCoreDump = { fg = c.red0, bold = true },
+    netrwPlain = { fg = c.light0, bg = c.dark0 },
+    netrwHdr = { fg = c.light0, bg = c.dark0 },
+    netrwLex = { fg = c.light0, bg = c.dark0 },
+    netrwYacc = { fg = c.light0, bg = c.dark0 },
+  }
+end

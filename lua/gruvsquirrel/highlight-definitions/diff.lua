@@ -1,29 +1,24 @@
-local g = require('gruvsquirrel.highlight-groups.diff') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/neovim/neovim/blob/master/runtime/syntax/diff.vim
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      { { g.diffAdded, g.diffFile, g.diffNewFile }, d.fg_green0 },
-      { { g.diffComment }, d.fg_gray0_italic },
-      { { g.diffChanged, g.diffSubname, g.diffLine }, d.fg_blue4 },
-      {
-        {
-          g.diffOnly,
-          g.diffIdentical,
-          g.diffDiffer,
-          g.diffBDiffer,
-          g.diffIsA,
-          g.diffNoEOL,
-          g.diffCommon,
-          g.diffIndexLine,
-        },
-        d.fg_purple0,
-      },
-      { { g.diffRemoved, g.diffOldFile }, d.fg_red2 },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    diffAdded = { fg = c.green0 },
+    diffFile = { fg = c.green0 },
+    diffNewFile = { fg = c.green0 },
+    diffComment = { fg = c.gray0, italic = true },
+    diffChanged = { fg = c.blue4 },
+    diffSubname = { fg = c.blue4 },
+    diffLine = { fg = c.blue4 },
+    diffOnly = { fg = c.purple0 },
+    diffIdentical = { fg = c.purple0 },
+    diffDiffer = { fg = c.purple0 },
+    diffBDiffer = { fg = c.purple0 },
+    diffIsA = { fg = c.purple0 },
+    diffNoEOL = { fg = c.purple0 },
+    diffCommon = { fg = c.purple0 },
+    diffIndexLine = { fg = c.purple0 },
+    diffRemoved = { fg = c.red2 },
+    diffOldFile = { fg = c.red2 },
+  }
+end

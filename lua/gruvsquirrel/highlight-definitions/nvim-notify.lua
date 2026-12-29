@@ -1,35 +1,30 @@
-local g = require('gruvsquirrel.highlight-groups.nvim-notify') -- groups
-local mapper = require('gruvsquirrel.util.mapper')
+-- See https://github.com/rcarriga/nvim-notify/blob/master/lua/notify/config/highlights.lua
 
-local M = {
-  attributes = function()
-    local d = require('gruvsquirrel.common.highlight_aliases').get()
-    return mapper.highlight_group_mapper({
-      {
-        {
-          g.NotifyBackground,
-          g.NotifyDEBUGBody,
-          g.NotifyERRORBody,
-          g.NotifyINFOBody,
-          g.NotifyTRACEBody,
-          g.NotifyWARNBody,
-        },
-        d.fg_light0_bg_dark6,
-      },
-      { { g.NotifyERRORBorder }, d.fg_red3_bg_dark6 },
-      { { g.NotifyERRORIcon, g.NotifyERRORTitle }, d.fg_red0_bg_dark6 },
-      { { g.NotifyINFOBorder }, d.fg_green1_bg_dark6 },
-      { { g.NotifyINFOIcon, g.NotifyINFOTitle }, d.fg_green0_bg_dark6 },
-      { { g.NotifyLogTime }, d.fg_gray0_bg_dark6_italic },
-      { { g.NotifyLogTitle }, d.fg_orange0_bg_dark6 },
-      { { g.NotifyTRACEBorder }, d.fg_purple4_bg_dark6 },
-      { { g.NotifyTRACEIcon, g.NotifyTRACETitle }, d.fg_purple0_bg_dark6 },
-      { { g.NotifyWARNBorder }, d.fg_orange4_bg_dark6 },
-      { { g.NotifyWARNIcon, g.NotifyWARNTitle }, d.fg_orange0_bg_dark6 },
-      { { g.NotifyDEBUGBorder }, d.fg_dark3_bg_dark6 },
-      { { g.NotifyDEBUGIcon, g.NotifyDEBUGTitle }, d.fg_gray4_bg_dark6 },
-    })
-  end,
-}
-
-return M
+---@param c GruvsquirrelColors
+return function(c)
+  return {
+    NotifyBackground = { fg = c.light0, bg = c.dark6 },
+    NotifyDEBUGBody = { fg = c.light0, bg = c.dark6 },
+    NotifyERRORBody = { fg = c.light0, bg = c.dark6 },
+    NotifyINFOBody = { fg = c.light0, bg = c.dark6 },
+    NotifyTRACEBody = { fg = c.light0, bg = c.dark6 },
+    NotifyWARNBody = { fg = c.light0, bg = c.dark6 },
+    NotifyERRORBorder = { fg = c.red3, bg = c.dark6 },
+    NotifyERRORIcon = { fg = c.red0, bg = c.dark6 },
+    NotifyERRORTitle = { fg = c.red0, bg = c.dark6 },
+    NotifyINFOBorder = { fg = c.green1, bg = c.dark6 },
+    NotifyINFOIcon = { fg = c.green0, bg = c.dark6 },
+    NotifyINFOTitle = { fg = c.green0, bg = c.dark6 },
+    NotifyLogTime = { fg = c.gray0, bg = c.dark6, italic = true },
+    NotifyLogTitle = { fg = c.orange0, bg = c.dark6 },
+    NotifyTRACEBorder = { fg = c.purple4, bg = c.dark6 },
+    NotifyTRACEIcon = { fg = c.purple0, bg = c.dark6 },
+    NotifyTRACETitle = { fg = c.purple0, bg = c.dark6 },
+    NotifyWARNBorder = { fg = c.orange4, bg = c.dark6 },
+    NotifyWARNIcon = { fg = c.orange0, bg = c.dark6 },
+    NotifyWARNTitle = { fg = c.orange0, bg = c.dark6 },
+    NotifyDEBUGBorder = { fg = c.dark3, bg = c.dark6 },
+    NotifyDEBUGIcon = { fg = c.gray4, bg = c.dark6 },
+    NotifyDEBUGTitle = { fg = c.gray4, bg = c.dark6 },
+  }
+end

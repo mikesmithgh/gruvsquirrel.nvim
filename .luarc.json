@@ -1,5 +1,10 @@
 {
     "runtime.version": "LuaJIT",
+    "runtime.path": [
+        "lua/?.lua",
+        "lua/?/init.lua"
+    ],
+    "runtime.pathStrict": true,
     "diagnostics": {
         "enable": true,
         "globals": [

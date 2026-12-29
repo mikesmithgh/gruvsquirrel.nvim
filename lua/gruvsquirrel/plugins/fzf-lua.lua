@@ -2,7 +2,7 @@ local string_util = require('gruvsquirrel.util.string')
 local M = {}
 
 M.fzf_colors = function(...)
-  local d = require('gruvsquirrel.common.highlight_aliases').get(...)
+  local c = require('gruvsquirrel.colors').get(...)
   local colors = {
     ['fg'] = 'regular',
     ['preview-fg'] = 'regular',
@@ -27,32 +27,32 @@ M.fzf_colors = function(...)
     ['spinner'] = 'regular',
     ['header'] = 'regular',
   }
-  if next(d) == nil then
+  if next(c) == nil then
     return colors
   end
   colors = {
-    ['fg'] = d.fg_light0.fg,
-    ['preview-fg'] = d.fg_light0.fg,
-    ['bg'] = d.bg_dark6.bg,
-    ['preview-bg'] = d.bg_dark0.bg,
-    ['hl'] = d.fg_dark0_bg_green7.bg .. ':bold:reverse',
-    ['fg+'] = d.fg_gray4.fg .. ':bold',
-    ['bg+'] = d.bg_dark2.bg,
-    ['gutter'] = d.bg_dark6.bg,
-    ['hl+'] = d.fg_dark0_bg_yellow0_bold.bg .. ':bold:reverse',
-    ['query'] = d.fg_light0.fg .. ':bold',
-    ['disabled'] = d.fg_gray0.fg .. ':regular',
-    ['info'] = d.fg_green0.fg,
-    ['border'] = d.fg_gray1.fg,
-    ['separator'] = d.fg_gray1.fg,
-    ['scrollbar'] = d.fg_gray1.fg,
-    ['label'] = d.fg_gray1.fg .. ':reverse:bold',
-    ['preview-label'] = d.fg_gray1.fg .. ':bold',
-    ['prompt'] = d.fg_blue0.fg,
-    ['pointer'] = d.fg_red0.fg .. ':bold',
-    ['marker'] = d.fg_purple0.fg .. ':bold',
-    ['spinner'] = d.fg_green0.fg .. ':bold',
-    ['header'] = d.fg_gray0.fg,
+    ['fg'] = c.light0,
+    ['preview-fg'] = c.light0,
+    ['bg'] = c.dark6,
+    ['preview-bg'] = c.dark0,
+    ['hl'] = c.green7 .. ':bold:reverse',
+    ['fg+'] = c.gray4 .. ':bold',
+    ['bg+'] = c.dark2,
+    ['gutter'] = c.dark6,
+    ['hl+'] = c.yellow0 .. ':bold:reverse',
+    ['query'] = c.light0 .. ':bold',
+    ['disabled'] = c.gray0 .. ':regular',
+    ['info'] = c.green0,
+    ['border'] = c.gray1,
+    ['separator'] = c.gray1,
+    ['scrollbar'] = c.gray1,
+    ['label'] = c.gray1 .. ':reverse:bold',
+    ['preview-label'] = c.gray1 .. ':bold',
+    ['prompt'] = c.blue0,
+    ['pointer'] = c.red0 .. ':bold',
+    ['marker'] = c.purple0 .. ':bold',
+    ['spinner'] = c.green0 .. ':bold',
+    ['header'] = c.gray0,
   }
   return colors
 end
