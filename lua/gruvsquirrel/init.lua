@@ -1,20 +1,15 @@
-local cache = require('gruvsquirrel.cache')
-local config = require('gruvsquirrel.config')
-
 local M = {}
 
 local function pre_flight_check() -- should this be healthcheck?
-  if vim.version().minor < 7 then
-    vim.notify_once('gruvsquirrel.nvim: you must use neovim 0.7 or higher')
+  if vim.fn.has('nvim-0.9') == 0 then
+    vim.notify_once('gruvsquirrel.nvim: you must use neovim 0.9 or higher')
     return false
   end
   return true
 end
 
-M.setup = function(opts)
-  if pre_flight_check() then
-    config.setup(opts)
-  end
+M.setup = function(_)
+  pre_flight_check()
 end
 
 M.load = function(colors_name)
@@ -29,13 +24,7 @@ M.load = function(colors_name)
   vim.o.termguicolors = true
   vim.g.colors_name = colors_name
 
-  local highlight_definitions = config.options.cache and cache.read(colors_name) or nil
-  if not highlight_definitions then
-    highlight_definitions = require('gruvsquirrel.highlight-definitions').attributes()
-    vim.schedule(function()
-      cache.write(colors_name, highlight_definitions)
-    end)
-  end
+  local highlight_definitions = require('gruvsquirrel.highlight-definitions').attributes()
 
   -- add highlights
   for group, options in pairs(highlight_definitions) do
