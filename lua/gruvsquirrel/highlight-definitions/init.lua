@@ -7,12 +7,17 @@ local M = {
     for _, path in pairs(runtime_files) do
       local name = vim.fn.fnamemodify(path, ':t:r') -- :t => filename :r => no file extension
       if name ~= 'init' then
-        local success, hl_def = pcall(require, prefix .. name)
-        if success and type(hl_def.attributes) == 'function' then
-          local hl_def_attributes = hl_def.attributes()
-          if hl_def_attributes ~= nil and type(hl_def_attributes) == 'table' then
-            all_attributes = vim.tbl_deep_extend('force', all_attributes, hl_def_attributes)
-          end
+        local success, result = pcall(function()
+          return vim.tbl_deep_extend('force', all_attributes, require(prefix .. name).attributes())
+        end)
+        if success then
+          all_attributes = result
+        else
+          vim.notify(
+            ('gruvsquirrel.nvim: failed to load highlights for %s: %s'):format(name, result),
+            vim.log.levels.ERROR,
+            {}
+          )
         end
       end
     end
