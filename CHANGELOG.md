@@ -1,3 +1,9 @@
+## [1.6.6](https://github.com/mikesmithgh/gruvsquirrel.nvim/compare/v1.6.5...v1.6.6) (2026-12-29)
+
+### Bug Fixes
+
+* remove stale highlight cache and support new treesitter captures ([#112](https://github.com/mikesmithgh/gruvsquirrel.nvim/issues/112)) ([ca6ddcd](https://github.com/mikesmithgh/gruvsquirrel.nvim/commit/ca6ddcd6bcd317089e097e195211cd269d26f56e))
+
 ## [1.6.5](https://github.com/mikesmithgh/gruvsquirrel.nvim/compare/v1.6.4...v1.6.5) (2025-04-03)
 
 
